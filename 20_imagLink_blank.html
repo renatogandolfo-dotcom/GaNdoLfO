@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <title>A‑Frame links en nueva pestaña</title>
+
+  <!-- A‑Frame -->
+  <script src="https://aframe.io/releases/1.3.0/aframe.min.js"></script>
+
+  <!-- Componente redirect: abre URL en nueva pestaña -->
+  <script>
+    AFRAME.registerComponent('redirect', {
+      schema: { href: { type: 'string' } },
+      init() {
+        this.el.addEventListener('click', () => {
+          window.open(this.data.href, '_blank');
+        });
+      }
+    });
+  </script>
+</head>
+
+<body>
+  <a-scene>
+    <!-- Activos -->
+    <a-assets>
+      <img id="imgLink1" src="assets/QR2.jpeg">
+      <img id="imgLink2" src="assets/QR.jpeg">
+      <img id="imgLink3" src="assets/QR3.jpeg">
+      <img id="imgLink4" src="assets/QR5.jpeg">
+      <img id="imgLink5" src="assets/QR6.jpeg">
+      <img id="imgLink6" src="assets/QR7.jpeg">
+       <img id="imgLink7" src="assets/QR8.jpeg">
+      <img id="imgLink8" src="assets/QR9.jpeg">
+      <img id="imgLink9" src="assets/QR10.jpeg">
+      <img id="imgLink10" src="assets/QR11.jpeg">
+      <img id="imgLink11" src="assets/QR12.jpeg">
+      <img id="groundTexture" src="assets/marte.jpg">
+    </a-assets>
+
+    <!-- Imagen 1 -->
+    <a-image
+      class="clickable"
+      src="#imgLink1"
+      position="-4 2 -9"
+      width="1"
+      height="2"
+      redirect="href: https://rolandoapolo.bandcamp.com/album/orza-de-avante">
+    </a-image>
+
+    <!-- Imagen 2 -->
+    <a-image
+      class="clickable"
+      src="#imgLink2"
+      position="2 2 -9"
+      width="1"
+      height="2"
+      redirect="href: https://rolandoapolo.bandcamp.com/album/son-de-los-diablos">
+    </a-image>
+
+    <!-- Imagen 1 -->
+    <a-image
+      class="clickable"
+      src="#imgLink3"
+      position="-4 2 9"
+      width="2"
+      height="1"
+      redirect="href: https://rolandoapolo.bandcamp.com/album/orza-de-avante">
+    </a-image>
+
+    <!-- Imagen 2 -->
+    <a-image
+      class="clickable"
+      src="#imgLink4"
+      position="2 2 5"
+      width="2"
+      height="1"
+      redirect="href: https://rolandoapolo.bandcamp.com/album/son-de-los-diablos">
+    </a-image>
+
+     <!-- Imagen 1 -->
+    <a-image
+      class="clickable"
+      src="#imgLink5"
+      position="-4 2 7"
+      width="2"
+      height="1"
+      redirect="href: https://rolandoapolo.bandcamp.com/album/orza-de-avante">
+    </a-image>
+
+ <!-- Imagen 1 -->
+    <a-image
+      class="clickable"
+      src="#imgLink6"
+      position="-4 2 -3"
+      width="1"
+      height="2"
+      redirect="href: https://rolandoapolo.bandcamp.com/album/orza-de-avante">
+    </a-image>
+
+    <!-- Imagen 2 -->
+    <a-image
+      class="clickable"
+      src="#imgLink7"
+      position="2 2 -6"
+      width="1"
+      height="2"
+      redirect="href: https://rolandoapolo.bandcamp.com/album/son-de-los-diablos">
+    </a-image>
+
+     <!-- Imagen 1 -->
+    <a-image
+      class="clickable"
+      src="#imgLink8"
+      position="-4 2 -6"
+      width="2"
+      height="1"
+      redirect="href: https://rolandoapolo.bandcamp.com/album/orza-de-avante">
+    </a-image>
+
+    <!-- Imagen 2 -->
+    <a-image
+      class="clickable"
+      src="#imgLink9"
+      position="2 2 -2"
+      width="1"
+      height="2"
+      redirect="href: https://rolandoapolo.bandcamp.com/album/son-de-los-diablos">
+    </a-image>
+
+    <!-- Imagen 1 -->
+    <a-image
+      class="clickable"
+      src="#imgLink10"
+      position="-4 2 1"
+      width="1"
+      height="2"
+      redirect="href: https://rolandoapolo.bandcamp.com/album/orza-de-avante">
+    </a-image>
+
+     <!-- Imagen 2 -->
+    <a-image
+      class="clickable"
+      src="#imgLink11"
+      position="2 2 1"
+      width="1"
+      height="2"
+      redirect="href: https://rolandoapolo.bandcamp.com/album/son-de-los-diablos">
+    </a-image>
+
+    <!-- Entorno -->
+    <a-sky color="lightyellow"></a-sky>
+    <a-plane src="#groundTexture" rotation="-90 0 0" width="30" height="30" repeat="10 10"></a-plane>
+
+    <!-- Cámara + cursor/raycaster -->
+    <a-camera>
+      <a-entity cursor="fuse: false; rayOrigin: mouse;"
+                raycaster="objects: .clickable"
+                position="0 0 -1">
+      </a-entity>
+    </a-camera>
+  </a-scene>
+</body>
+</html>
